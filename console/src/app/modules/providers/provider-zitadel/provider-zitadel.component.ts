@@ -11,6 +11,7 @@ import {
   UpdateZitadelProviderRequest as AdminUpdateZitadelProviderRequest,
 } from 'src/app/proto/generated/zitadel/admin_pb';
 import { AutoLinkingOption, InstanceRolesInfo, Options, Provider } from 'src/app/proto/generated/zitadel/idp_pb';
+import { optionsFromObject } from 'src/app/modules/provider-options/provider-options.component';
 import {
   AddZitadelProviderRequest as MgmtAddZitadelProviderRequest,
   GetProviderByIDRequest as MgmtGetProviderByIDRequest,
@@ -149,6 +150,9 @@ export class ProviderZitadelComponent {
       .getProviderByID(req)
       .then((resp) => {
         this.provider = resp.idp;
+        if (this.provider?.config?.options) {
+          this.options = optionsFromObject(this.provider.config.options);
+        }
         this.loading = false;
         if (this.provider?.config?.zitadel) {
           this.form.patchValue(this.provider.config.zitadel);

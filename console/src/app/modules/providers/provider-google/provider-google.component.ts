@@ -11,6 +11,7 @@ import {
   UpdateGoogleProviderRequest as AdminUpdateGoogleProviderRequest,
 } from 'src/app/proto/generated/zitadel/admin_pb';
 import { AutoLinkingOption, Options, Provider } from 'src/app/proto/generated/zitadel/idp_pb';
+import { optionsFromObject } from 'src/app/modules/provider-options/provider-options.component';
 import {
   AddGoogleProviderRequest as MgmtAddGoogleProviderRequest,
   GetProviderByIDRequest as MgmtGetProviderByIDRequest,
@@ -151,6 +152,9 @@ export class ProviderGoogleComponent {
       .getProviderByID(req)
       .then((resp) => {
         this.provider = resp.idp;
+        if (this.provider?.config?.options) {
+          this.options = optionsFromObject(this.provider.config.options);
+        }
         this.loading = false;
         if (this.provider?.config?.google) {
           this.form.patchValue(this.provider.config.google);

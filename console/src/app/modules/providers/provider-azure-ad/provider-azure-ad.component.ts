@@ -17,6 +17,7 @@ import {
   Options,
   Provider,
 } from 'src/app/proto/generated/zitadel/idp_pb';
+import { optionsFromObject } from 'src/app/modules/provider-options/provider-options.component';
 import {
   AddAzureADProviderRequest as MgmtAddAzureADProviderRequest,
   GetProviderByIDRequest as MgmtGetProviderByIDRequest,
@@ -171,6 +172,9 @@ export class ProviderAzureADComponent {
       .then((resp) => {
         const object = resp.toObject();
         this.provider = object.idp;
+        if (this.provider?.config?.options) {
+          this.options = optionsFromObject(this.provider.config.options);
+        }
         this.loading = false;
         if (this.provider?.config?.azureAd) {
           this.form.patchValue(this.provider.config.azureAd);

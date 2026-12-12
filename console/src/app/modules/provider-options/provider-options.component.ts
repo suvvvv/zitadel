@@ -3,6 +3,16 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import { Options, AutoLinkingOption } from 'src/app/proto/generated/zitadel/idp_pb';
 
+// A provider's stored options as an Options message, e.g. to send them back unchanged on update.
+export function optionsFromObject(options: Options.AsObject): Options {
+  return new Options()
+    .setIsLinkingAllowed(options.isLinkingAllowed)
+    .setIsCreationAllowed(options.isCreationAllowed)
+    .setIsAutoCreation(options.isAutoCreation)
+    .setIsAutoUpdate(options.isAutoUpdate)
+    .setAutoLinking(options.autoLinking);
+}
+
 @Component({
   selector: 'cnsl-provider-options',
   templateUrl: './provider-options.component.html',

@@ -8,6 +8,7 @@ import {
   SAMLNameIDFormat,
   SAMLSignatureAlgorithm,
 } from 'src/app/proto/generated/zitadel/idp_pb';
+import { optionsFromObject } from 'src/app/modules/provider-options/provider-options.component';
 import { FormControl, FormGroup } from '@angular/forms';
 import { PolicyComponentServiceType } from '../../policies/policy-component-types.enum';
 import { ManagementService } from 'src/app/services/mgmt.service';
@@ -310,6 +311,9 @@ export class ProviderSamlSpComponent {
       .getProviderByID(req)
       .then((resp) => {
         this.provider = resp.idp;
+        if (this.provider?.config?.options) {
+          this.options = optionsFromObject(this.provider.config.options);
+        }
         this.loading = false;
         this.name.setValue(this.provider?.name || '');
         if (this.provider?.config?.saml) {

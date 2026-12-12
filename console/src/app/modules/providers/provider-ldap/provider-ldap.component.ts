@@ -10,6 +10,7 @@ import {
   UpdateLDAPProviderRequest as AdminUpdateLDAPProviderRequest,
 } from 'src/app/proto/generated/zitadel/admin_pb';
 import { AutoLinkingOption, LDAPAttributes, Options, Provider } from 'src/app/proto/generated/zitadel/idp_pb';
+import { optionsFromObject } from 'src/app/modules/provider-options/provider-options.component';
 import {
   AddLDAPProviderRequest as MgmtAddLDAPProviderRequest,
   GetProviderByIDRequest as MgmtGetProviderByIDRequest,
@@ -154,6 +155,9 @@ export class ProviderLDAPComponent {
       .then((resp) => {
         if (resp.idp) {
           this.provider = resp.idp;
+          if (this.provider?.config?.options) {
+            this.options = optionsFromObject(this.provider.config.options);
+          }
           this.loading = false;
 
           this.name?.setValue(this.provider.name);
